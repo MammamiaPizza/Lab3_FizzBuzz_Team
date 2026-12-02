@@ -1,4 +1,10 @@
-/.metadata/
+**/.metadata/
+**/.settings/
+**/.classpath
+**/.project
+**/.idea/
+**/.vscode/
 **/bin/
 *.class
 **/target/
+~$*
