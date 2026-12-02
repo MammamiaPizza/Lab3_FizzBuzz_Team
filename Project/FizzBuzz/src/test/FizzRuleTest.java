@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import main.rules.FizzRule;
 import main.rules.Rule;
 
-class FizzTest {
+class FizzRuleTest {
 
 	//Config
 	Rule testingRule = new FizzRule();
