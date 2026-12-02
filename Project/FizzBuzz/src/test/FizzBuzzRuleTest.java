@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-class TestFizzBuzz {
+class FizzBuzzRuleTest {
 
     @ParameterizedTest
     @ValueSource(ints = {15, 30, 45, 60, 75, 90})
