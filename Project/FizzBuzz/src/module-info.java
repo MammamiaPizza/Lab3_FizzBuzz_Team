@@ -5,5 +5,5 @@
  * 
  */
 module FizzBuzz {
-	requires org.junit.jupiter.api;
+	requires static org.junit.jupiter.api;
 }
