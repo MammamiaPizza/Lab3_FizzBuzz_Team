@@ -1,4 +1,4 @@
-package Project.FizzBuzz.src.main;
+package main.rules;
 
 public interface Rule {
     boolean matches(int number);
