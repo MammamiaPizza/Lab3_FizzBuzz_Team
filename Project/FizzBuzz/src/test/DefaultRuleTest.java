@@ -1,6 +1,9 @@
 package test;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import java.util.stream.IntStream;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import main.rules.DefaultRule;
@@ -10,20 +13,19 @@ class DefaultRuleTest {
 
     private final Rule rule = new DefaultRule();
 
-    @Test
-    void shouldMatchAnyNumber() {
-        assertTrue(rule.matches(1));
-        assertTrue(rule.matches(3));
-        assertTrue(rule.matches(5));
-        assertTrue(rule.matches(15));
+    @ParameterizedTest
+    @MethodSource("numbers")
+    void shouldMatchAnyNumber(int number) {
+        assertTrue(rule.matches(number));
     }
 
-    @Test
-    void shouldReturnOriginalNumber() {
-        assertEquals("1", rule.apply(1));
-        assertEquals("2", rule.apply(2));
-        assertEquals("4", rule.apply(4));
-        assertEquals("7", rule.apply(7));
-        assertEquals("98", rule.apply(98));
+    @ParameterizedTest
+    @MethodSource("numbers")
+    void shouldReturnOriginalNumber(int number) {
+        assertEquals(Integer.toString(number), rule.apply(number));
+    }
+
+    static IntStream numbers() {
+        return IntStream.rangeClosed(1, 100);
     }
 }
